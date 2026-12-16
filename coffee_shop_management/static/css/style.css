@@ -1,0 +1,154 @@
+:root {
+  --coffee-dark: #3e2723;
+  --coffee-medium: #795548;
+  --coffee-cream: #fff8e7;
+  --coffee-beige: #f5ebdd;
+  --coffee-ink: #2c1b18;
+  --coffee-border: #e5d5c3;
+}
+
+body {
+  background-color: var(--coffee-cream);
+  color: var(--coffee-ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar Navigation */
+.coffee-sidebar {
+  width: 256px;
+  min-height: 100vh;
+  background-color: var(--coffee-dark);
+  color: var(--coffee-cream);
+  flex-shrink: 0;
+}
+
+.coffee-sidebar .brand-mark {
+  font-family: "Fraunces", Georgia, serif;
+  color: #fff8e7;
+  letter-spacing: -0.01em;
+}
+
+.coffee-sidebar .nav-link {
+  color: rgba(255, 248, 231, 0.78);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.coffee-sidebar .nav-link:hover {
+  color: #fff8e7;
+  background-color: rgba(255, 248, 231, 0.1);
+}
+
+.coffee-sidebar .nav-link.active {
+  color: var(--coffee-dark);
+  background-color: var(--coffee-cream);
+  font-weight: 600;
+}
+
+/* Top Bar */
+.coffee-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--coffee-border);
+}
+
+/* Cards & Tables */
+.coffee-card {
+  background-color: #ffffff;
+  border: 1px solid var(--coffee-border);
+  border-radius: 0.75rem;
+}
+
+.coffee-surface-beige {
+  background-color: var(--coffee-beige);
+  border: 1px solid var(--coffee-border);
+  border-radius: 0.75rem;
+}
+
+.btn-coffee {
+  background-color: var(--coffee-dark);
+  border-color: var(--coffee-dark);
+  color: #fff8e7;
+}
+
+.btn-coffee:hover,
+.btn-coffee:focus {
+  background-color: #2b1a17;
+  border-color: #2b1a17;
+  color: #fff8e7;
+}
+
+.btn-coffee-outline {
+  border-color: var(--coffee-medium);
+  color: var(--coffee-dark);
+  background-color: transparent;
+}
+
+.btn-coffee-outline:hover {
+  background-color: var(--coffee-beige);
+  color: var(--coffee-dark);
+}
+
+.product-thumb {
+  height: 185px;
+  width: 100%;
+  object-fit: cover;
+  background-color: var(--coffee-beige);
+  border-bottom: 1px solid var(--coffee-border);
+}
+
+.table thead th {
+  background-color: var(--coffee-beige);
+  color: var(--coffee-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--coffee-border);
+}
+
+/* Login Page */
+.login-shell {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3e2723 0%, #5d4037 45%, #795548 100%);
+}
+
+.login-card {
+  background-color: #ffffff;
+  border: 1px solid var(--coffee-border);
+  border-radius: 1rem;
+  max-width: 440px;
+  width: 100%;
+}
+
+/* Print Styles for Invoice */
+@media print {
+  .no-print,
+  .coffee-sidebar,
+  .coffee-topbar {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .invoice-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}

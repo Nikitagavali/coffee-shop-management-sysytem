@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Coffee Shop Management System{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="coffee-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted small">Total Products</div>
+          <div class="fs-3 fw-bold tabular-nums mt-1">{{ stats.total_products }}</div>
+        </div>
+        <div class="p-2 rounded" style="background-color: #f5ebdd; color: #3e2723;">
+          <i class="bi bi-cup-hot fs-4"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="coffee-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted small">Total Orders</div>
+          <div class="fs-3 fw-bold tabular-nums mt-1">{{ stats.total_orders }}</div>
+        </div>
+        <div class="p-2 rounded" style="background-color: #f5ebdd; color: #3e2723;">
+          <i class="bi bi-bag-check fs-4"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="coffee-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted small">Total Customers</div>
+          <div class="fs-3 fw-bold tabular-nums mt-1">{{ stats.total_customers }}</div>
+        </div>
+        <div class="p-2 rounded" style="background-color: #f5ebdd; color: #3e2723;">
+          <i class="bi bi-people fs-4"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-xl-3">
+    <div class="coffee-card p-3 h-100">
+      <div class="d-flex justify-content-between align-items-start">
+        <div>
+          <div class="text-muted small">Total Sales</div>
+          <div class="fs-3 fw-bold tabular-nums mt-1">₹{{ "%.2f"|format(stats.total_sales) }}</div>
+        </div>
+        <div class="p-2 rounded" style="background-color: #f5ebdd; color: #3e2723;">
+          <i class="bi bi-currency-rupee fs-4"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="coffee-card p-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h2 class="h5 fw-bold mb-0">Recent Orders</h2>
+      <small class="text-muted">Latest customer transactions recorded in MySQL</small>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('orders') }}" class="btn btn-sm btn-coffee-outline">View All Orders</a>
+      <a href="{{ url_for('add_order') }}" class="btn btn-sm btn-coffee">Create Order</a>
+    </div>
+  </div>
+
+  {% if recent_orders %}
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Mobile</th>
+            <th class="text-end">Items</th>
+            <th class="text-end">Total</th>
+            <th>Date</th>
+            <th class="text-end">Invoice</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in recent_orders %}
+            <tr>
+              <td class="fw-semibold tabular-nums">#{{ order.order_id }}</td>
+              <td>{{ order.customer_name }}</td>
+              <td class="tabular-nums text-muted">{{ order.mobile_number }}</td>
+              <td class="text-end tabular-nums">{{ order.item_count }}</td>
+              <td class="text-end fw-semibold tabular-nums">₹{{ "%.2f"|format(order.total_amount) }}</td>
+              <td class="text-muted small tabular-nums">{{ order.order_date.strftime('%d %b %Y, %I:%M %p') }}</td>
+              <td class="text-end">
+                <a href="{{ url_for('billing_detail', order_id=order.order_id) }}" class="btn btn-sm btn-coffee-outline">
+                  <i class="bi bi-printer me-1"></i>Bill
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="coffee-surface-beige p-4 text-center">
+      <p class="mb-2 fw-medium">No orders recorded yet.</p>
+      <a href="{{ url_for('add_order') }}" class="btn btn-sm btn-coffee">Create First Order</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

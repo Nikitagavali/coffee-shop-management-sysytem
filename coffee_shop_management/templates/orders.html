@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Orders - Coffee Shop Management System{% endblock %}
+{% block page_heading %}Order History{% endblock %}
+
+{% block content %}
+<div class="coffee-card p-3 mb-4">
+  <form method="GET" action="{{ url_for('orders') }}" class="row g-2 align-items-center">
+    <div class="col-md-7">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          name="q"
+          class="form-control"
+          placeholder="Search by Order ID, customer name, or mobile..."
+          value="{{ search_query }}"
+          data-live-search=".order-row"
+        />
+      </div>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-coffee-outline">Search</button>
+    </div>
+    <div class="col-md-3 d-grid">
+      <a href="{{ url_for('add_order') }}" class="btn btn-coffee">
+        <i class="bi bi-plus-lg me-1"></i>Create Order
+      </a>
+    </div>
+  </form>
+</div>
+
+<div class="coffee-card p-4">
+  {% if orders %}
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Items Ordered</th>
+            <th class="text-end">Subtotal</th>
+            <th class="text-end">Tax (5%)</th>
+            <th class="text-end">Grand Total</th>
+            <th>Date</th>
+            <th class="text-end">Invoice</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr class="order-row">
+              <td class="fw-semibold tabular-nums">#{{ order.order_id }}</td>
+              <td>
+                <div class="fw-medium">{{ order.customer_name }}</div>
+                <small class="text-muted tabular-nums">{{ order.mobile_number }}</small>
+              </td>
+              <td class="small">{{ order.items_summary or 'No items' }}</td>
+              <td class="text-end tabular-nums">₹{{ "%.2f"|format(order.subtotal) }}</td>
+              <td class="text-end tabular-nums text-muted">₹{{ "%.2f"|format(order.tax_amount) }}</td>
+              <td class="text-end fw-bold tabular-nums">₹{{ "%.2f"|format(order.total_amount) }}</td>
+              <td class="small text-muted tabular-nums">{{ order.order_date.strftime('%d %b %Y, %I:%M %p') }}</td>
+              <td class="text-end">
+                <a href="{{ url_for('billing_detail', order_id=order.order_id) }}" class="btn btn-sm btn-coffee-outline">
+                  <i class="bi bi-receipt me-1"></i>View Bill
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="coffee-surface-beige p-4 text-center">
+      <p class="fw-semibold mb-1">No orders found.</p>
+      <p class="text-muted small mb-3">Create a new customer order to generate an invoice.</p>
+      <a href="{{ url_for('add_order') }}" class="btn btn-coffee">Create New Order</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

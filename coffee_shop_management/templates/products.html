@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Products - Coffee Shop Management System{% endblock %}
+{% block page_heading %}Product Management{% endblock %}
+
+{% block content %}
+<div class="coffee-card p-3 mb-4">
+  <form method="GET" action="{{ url_for('products') }}" class="row g-2 align-items-center">
+    <div class="col-md-5">
+      <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input
+          type="text"
+          name="q"
+          class="form-control"
+          placeholder="Search coffee, tea, or snacks..."
+          value="{{ search_query }}"
+          data-live-search=".product-card-col"
+        />
+      </div>
+    </div>
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-coffee-outline">Filter</button>
+    </div>
+    <div class="col-md-2 d-grid">
+      <a href="{{ url_for('add_product') }}" class="btn btn-coffee">
+        <i class="bi bi-plus-lg me-1"></i>Add Product
+      </a>
+    </div>
+  </form>
+</div>
+
+{% if products %}
+  <div class="row g-4">
+    {% for product in products %}
+      <div class="col-sm-6 col-lg-4 col-xl-3 product-card-col">
+        <div class="coffee-card h-100 d-flex flex-column overflow-hidden">
+          <img
+            src="{{ url_for('static', filename='images/' + product.image_path) }}"
+            alt="{{ product.product_name }}"
+            class="product-thumb"
+          />
+          <div class="p-3 d-flex flex-column flex-grow-1">
+            <div class="small text-muted mb-1">{{ product.category }}</div>
+            <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+              <h2 class="h6 fw-bold mb-0">{{ product.product_name }}</h2>
+              <span class="fw-bold tabular-nums" style="color: #3e2723;">
+                ₹{{ "%.2f"|format(product.price) }}
+              </span>
+            </div>
+            <p class="small text-muted flex-grow-1 mb-3">
+              {{ product.description or 'Freshly prepared in-house.' }}
+            </p>
+            <div class="d-flex gap-2 pt-2 border-top">
+              <a
+                href="{{ url_for('edit_product', product_id=product.product_id) }}"
+                class="btn btn-sm btn-coffee-outline flex-grow-1"
+              >
+                <i class="bi bi-pencil me-1"></i>Edit
+              </a>
+              <form
+                method="POST"
+                action="{{ url_for('delete_product', product_id=product.product_id) }}"
+                onsubmit="return confirm('Delete {{ product.product_name }}?');"
+              >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <button type="submit" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="coffee-card p-5 text-center">
+    <p class="fw-semibold mb-1">No products matched your search.</p>
+    <p class="text-muted small mb-3">Try clearing the filter or add a new menu item.</p>
+    <a href="{{ url_for('add_product') }}" class="btn btn-coffee">Add First Product</a>
+  </div>
+{% endif %}
+{% endblock %}

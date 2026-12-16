@@ -1,0 +1,6 @@
+{
+  "name": "Coffee Shop Management System",
+  "description": "MCA Mini Project: Coffee Shop Management System featuring Admin Login, Dashboard, Product Management, Order Management, Customer Management, Printable Billing, and complete Flask + MySQL source files.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

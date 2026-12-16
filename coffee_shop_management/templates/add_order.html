@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}New Order - Coffee Shop Management System{% endblock %}
+{% block page_heading %}Create New Order{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="coffee-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Order Line Items</h2>
+        <button type="button" id="addOrderRowBtn" class="btn btn-sm btn-coffee-outline">
+          <i class="bi bi-plus-circle me-1"></i>Add Item
+        </button>
+      </div>
+
+      <form method="POST" action="{{ url_for('add_order') }}" id="createOrderForm">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div class="mb-4">
+          <label for="customer_id" class="form-label fw-medium">Select Customer</label>
+          <div class="d-flex gap-2">
+            <select name="customer_id" id="customer_id" class="form-select" required>
+              <option value="">-- Choose Customer --</option>
+              {% for customer in customers %}
+                <option value="{{ customer.customer_id }}">
+                  {{ customer.customer_name }} ({{ customer.mobile_number }})
+                </option>
+              {% endfor %}
+            </select>
+            <a href="{{ url_for('customers') }}" class="btn btn-coffee-outline text-nowrap">
+              <i class="bi bi-person-plus me-1"></i>Add Customer
+            </a>
+          </div>
+        </div>
+
+        <div class="table-responsive mb-3">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th style="width: 45%;">Product</th>
+                <th style="width: 20%;">Quantity</th>
+                <th class="text-end" style="width: 15%;">Unit Price</th>
+                <th class="text-end" style="width: 15%;">Line Total</th>
+                <th style="width: 5%;"></th>
+              </tr>
+            </thead>
+            <tbody id="orderItemsBody">
+              <tr class="order-item-row">
+                <td>
+                  <select name="product_id[]" class="form-select product-select" required>
+                    <option value="">-- Select Item --</option>
+                    {% for p in products %}
+                      <option value="{{ p.product_id }}" data-price="{{ p.price }}">
+                        {{ p.product_name }} (₹{{ "%.2f"|format(p.price) }})
+                      </option>
+                    {% endfor %}
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    name="quantity[]"
+                    class="form-control qty-input tabular-nums"
+                    min="1"
+                    value="1"
+                    required
+                  />
+                </td>
+                <td class="text-end tabular-nums unit-price-display">₹0.00</td>
+                <td class="text-end fw-semibold tabular-nums line-total-display">₹0.00</td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm btn-outline-danger remove-row-btn" title="Remove row">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <template id="orderRowTemplate">
+          <tr class="order-item-row">
+            <td>
+              <select name="product_id[]" class="form-select product-select" required>
+                <option value="">-- Select Item --</option>
+                {% for p in products %}
+                  <option value="{{ p.product_id }}" data-price="{{ p.price }}">
+                    {{ p.product_name }} (₹{{ "%.2f"|format(p.price) }})
+                  </option>
+                {% endfor %}
+              </select>
+            </td>
+            <td>
+              <input
+                type="number"
+                name="quantity[]"
+                class="form-control qty-input tabular-nums"
+                min="1"
+                value="1"
+                required
+              />
+            </td>
+            <td class="text-end tabular-nums unit-price-display">₹0.00</td>
+            <td class="text-end fw-semibold tabular-nums line-total-display">₹0.00</td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger remove-row-btn" title="Remove row">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </td>
+          </tr>
+        </template>
+
+        <div class="d-flex justify-content-end gap-2 mt-4">
+          <a href="{{ url_for('orders') }}" class="btn btn-coffee-outline">Cancel</a>
+          <button type="submit" class="btn btn-coffee">
+            <i class="bi bi-check2-circle me-1"></i>Save Order &amp; Generate Bill
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="coffee-surface-beige p-4">
+      <h2 class="h5 fw-bold mb-3">Order Summary</h2>
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Subtotal</span>
+        <span id="orderSubtotal" class="fw-semibold tabular-nums">₹0.00</span>
+      </div>
+      <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">GST (5%)</span>
+        <span id="orderTax" class="fw-semibold tabular-nums">₹0.00</span>
+      </div>
+      <hr />
+      <div class="d-flex justify-content-between fs-5 fw-bold" style="color: #3e2723;">
+        <span>Grand Total</span>
+        <span id="orderGrandTotal" class="tabular-nums">₹0.00</span>
+      </div>
+      <p class="small text-muted mt-3 mb-0">
+        Totals are recalculated automatically on the server using current database prices before saving.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
